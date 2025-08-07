@@ -7,7 +7,10 @@ import { ethers } from 'ethers';
 import './App.css';
 
 // --- API Service ---
-const api = axios.create({ baseURL: 'http://localhost:5000/api' });
+// src/App.js
+const api = axios.create({
+  baseURL: process.env.REACT_APP_API_URL
+});
 
 // --- Blockchain Setup ---
 const provider = new ethers.JsonRpcProvider("https://bsc-testnet-dataseed.bnbchain.org");
